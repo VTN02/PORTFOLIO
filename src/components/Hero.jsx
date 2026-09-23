@@ -122,24 +122,31 @@ export default function Hero() {
 
     const playhead = { frame: 0, scale: 1 };
 
-    // Preload all 180 laptop frames
+    // Preload first frame immediately for all devices
     const loadedImages = [];
-    for (let i = 1; i <= frameCount; i++) {
-      const img = new Image();
-      if (i === 1) {
-        img.onload = () => {
-          if (Math.round(playhead.frame) === 0) {
-            canvas.width = img.naturalWidth || 800;
-            canvas.height = img.naturalHeight || 800;
-            context.clearRect(0, 0, canvas.width, canvas.height);
-            context.drawImage(img, 0, 0, canvas.width, canvas.height);
-          }
-        };
+    const firstImg = new Image();
+    firstImg.onload = () => {
+      if (Math.round(playhead.frame) === 0) {
+        canvas.width = firstImg.naturalWidth || 800;
+        canvas.height = firstImg.naturalHeight || 800;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(firstImg, 0, 0, canvas.width, canvas.height);
       }
-      img.src = `/frames/ezgif-frame-${i.toString().padStart(3, '0')}.png`;
-      loadedImages.push(img);
-    }
+    };
+    firstImg.src = '/frames/ezgif-frame-001.png';
+    loadedImages.push(firstImg);
     framesRef.current = loadedImages;
+
+    let framesPreloaded = false;
+    const preloadAllFrames = () => {
+      if (framesPreloaded) return;
+      framesPreloaded = true;
+      for (let i = 2; i <= frameCount; i++) {
+        const img = new Image();
+        img.src = `/frames/ezgif-frame-${i.toString().padStart(3, '0')}.png`;
+        loadedImages.push(img);
+      }
+    };
 
     const render = () => {
       const currentFrame = Math.round(playhead.frame);
@@ -170,8 +177,9 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       let mm = gsap.matchMedia();
 
-      // Desktop behavior
+      // Desktop / laptop screen behavior ONLY - frames only move on laptop screen
       mm.add("(min-width: 961px)", () => {
+        preloadAllFrames();
         gsap.to(playhead, {
           frame: frameCount, // Animate up to 180
           scale: 1.08,

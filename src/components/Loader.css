@@ -66,13 +66,15 @@
   inset: 0;
   border-top-color: var(--accent);
   border-bottom-color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.6));
   animation: spin-loader-1 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
 }
 
 .loader-ring--2 {
   inset: -15px;
-  border-left-color: var(--accent-3);
-  border-right-color: var(--accent-3);
+  border-left-color: #00d2ff;
+  border-right-color: #00d2ff;
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.7));
   animation: spin-loader-2 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite reverse;
 }
 

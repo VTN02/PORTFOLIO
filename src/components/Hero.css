@@ -303,8 +303,10 @@
 /* ── Responsive ── */
 @media (max-width: 960px) {
   .hero {
-    padding: 6rem 1.5rem 4rem;
+    padding: 6rem 1.5rem 3.5rem;
     min-height: 100svh;
+    height: auto;
+    overflow: visible;
   }
 
   .hero__inner {
@@ -315,9 +317,13 @@
     direction: ltr;
   }
 
-  /* Hide portrait on mobile in Hero section */
+  /* Show static portrait on mobile in Hero section */
   .hero__visual {
-    display: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    order: 0;
+    margin-bottom: 0.5rem;
   }
 
   .hero__text {
@@ -347,21 +353,28 @@
     height: 240px;
   }
 
-  /* Keep badges inside the visual area */
+  /* Center badges safely without transform conflicts */
   .hero__badge--tl {
-    top: 0%;
+    top: -5%;
     left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
   }
 
   .hero__badge--br {
-    bottom: 0%;
+    display: block;
+    bottom: -5%;
+    left: 0;
     right: 0;
+    margin: 0 auto;
+    width: fit-content;
   }
 }
 
 @media (max-width: 600px) {
   .hero {
-    padding: 5.5rem 1.25rem 3.5rem;
+    padding: 5rem 1.25rem 3rem;
   }
 
   .hero__heading {
@@ -387,18 +400,25 @@
   }
 
   .hero__badge {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     padding: 0.35rem 0.75rem;
   }
 
   .hero__badge--tl {
     top: -6%;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
   }
 
   .hero__badge--br {
-    display: none;
+    display: block;
+    bottom: -6%;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
   }
 
   .hero__scroll {
@@ -414,5 +434,10 @@
   .portrait-wrap {
     width: 170px;
     height: 170px;
+  }
+
+  .hero__badge {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.6rem;
   }
 }

@@ -55,22 +55,24 @@ export default function Navbar() {
           <ul className="navbar__links">
             {NAV_LINKS.map(({ label, href }) => {
               const id = href.replace('#', '');
+              const isActive = activeSection === id;
               return (
-                <li key={href}>
-                  <a
+                <li key={href} className="navbar__item">
+                  <motion.a
                     href={href}
-                    className={`navbar__link ${activeSection === id ? 'navbar__link--active' : ''}`}
+                    className={`navbar__link ${isActive ? 'navbar__link--active' : ''}`}
                     onClick={e => handleNavClick(e, href)}
+                    whileTap={{ scale: 0.96 }}
                   >
-                    {label}
-                    {activeSection === id && (
-                      <motion.span
-                        className="navbar__dot"
-                        layoutId="navDot"
-                        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    <span className="navbar__link-text">{label}</span>
+                    {isActive && (
+                      <motion.div
+                        className="navbar__active-pill"
+                        layoutId="activeNavPill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                  </a>
+                  </motion.a>
                 </li>
               );
             })}
@@ -117,22 +119,32 @@ export default function Navbar() {
                 <span className="logo-vtn">VTN</span><span className="logo-v"> V</span>
               </div>
               <ul className="drawer__links">
-                {NAV_LINKS.map(({ label, href }, i) => (
-                  <motion.li
-                    key={href}
-                    initial={{ x: 40, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: i * 0.06 }}
-                  >
-                    <a
-                      href={href}
-                      className={`drawer__link ${activeSection === href.replace('#', '') ? 'drawer__link--active' : ''}`}
-                      onClick={e => handleNavClick(e, href)}
+                {NAV_LINKS.map(({ label, href }, i) => {
+                  const isActive = activeSection === href.replace('#', '');
+                  return (
+                    <motion.li
+                      key={href}
+                      initial={{ x: 40, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: i * 0.06 }}
                     >
-                      {label}
-                    </a>
-                  </motion.li>
-                ))}
+                      <a
+                        href={href}
+                        className={`drawer__link ${isActive ? 'drawer__link--active' : ''}`}
+                        onClick={e => handleNavClick(e, href)}
+                      >
+                        <span className="drawer__link-text">{label}</span>
+                        {isActive && (
+                          <motion.div
+                            className="drawer__active-indicator"
+                            layoutId="drawerActiveIndicator"
+                            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                          />
+                        )}
+                      </a>
+                    </motion.li>
+                  );
+                })}
               </ul>
               <a
                 href="#contact"
