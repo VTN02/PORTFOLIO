@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useRoute, navigateToHomeSection } from '../utils/router';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -11,13 +12,17 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const route = useRoute();
+  const isProjectPage = route.page === 'project';
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActive] = useState('home');
+  const currentActive = isProjectPage ? 'projects' : activeSection;
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
+      if (isProjectPage) return;
       const sections = ['home', 'about', 'projects', 'cv', 'contact'];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
@@ -28,14 +33,15 @@ export default function Navbar() {
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isProjectPage]);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
     const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    navigateToHomeSection(id);
   };
 
   return (
@@ -55,7 +61,7 @@ export default function Navbar() {
           <ul className="navbar__links">
             {NAV_LINKS.map(({ label, href }) => {
               const id = href.replace('#', '');
-              const isActive = activeSection === id;
+              const isActive = currentActive === id;
               return (
                 <li key={href} className="navbar__item">
                   <motion.a
@@ -120,7 +126,7 @@ export default function Navbar() {
               </div>
               <ul className="drawer__links">
                 {NAV_LINKS.map(({ label, href }, i) => {
-                  const isActive = activeSection === href.replace('#', '');
+                  const isActive = currentActive === href.replace('#', '');
                   return (
                     <motion.li
                       key={href}

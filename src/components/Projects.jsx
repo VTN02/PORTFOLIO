@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaArrowRight, FaGlobe, FaLock, FaChevronDown } from 'react-icons/fa6';
+import FeaturedProjectCard from './FeaturedProjectCard';
+import { FEATURED_PROJECTS } from '../data/featuredProjects';
 import './Projects.css';
 
 const MAIN_PROJECTS = [
@@ -9,6 +11,7 @@ const MAIN_PROJECTS = [
     desc: 'A web-based school management system for handling student records, attendance, classes, and grading. Built to streamline administrative tasks and improve parent-teacher communication.',
     tech: ['HTML/CSS', 'JavaScript', 'Spring Boot', 'MySQL'],
     image: '/images/school_management.png',
+    contain: true,
     repo: 'https://github.com/VTN02/school_management_system',
   },
   {
@@ -16,6 +19,7 @@ const MAIN_PROJECTS = [
     desc: 'A comprehensive web-based platform for managing campus bike rentals. Features admin dashboard for inventory management, rental tracking, user management, and ride history.',
     tech: ['HTML/CSS', 'JavaScript', 'Spring Boot', 'MongoDB'],
     image: '/images/bike_rental.png',
+    contain: true,
     repo: 'https://github.com/VTN02/bikerentalsystem',
   },
   {
@@ -29,25 +33,8 @@ const MAIN_PROJECTS = [
     title: 'Retail Management App',
     desc: 'A comprehensive mobile solution for retail shops featuring user, supplier, product, order, and credit customer management. Integrates AI-powered sales and demand prediction capabilities to optimize operations.',
     tech: ['React Native', 'Node.js', 'MongoDB Atlas', 'Railway', 'AI/ML'],
+    image: '/images/retail_management.webp',
     locked: true,
-  }
-];
-
-const WEB_PROJECTS = [
-  {
-    title: 'Tuition Management System',
-    desc: 'A comprehensive platform for tuition centers featuring a powerful admin panel. Administrators can manage student and teacher accounts, update timetables, share resources, and distribute announcement posters.',
-    tech: ['Next.js', 'React', 'Supabase'],
-    image: '/images/tution.png',
-    locked: false,
-  },
-  {
-    title: 'VCollab',
-    desc: 'A collaborative platform for teams. Features modern dashboard interfaces, interactive tools, and real-time synchronization.',
-    tech: ['React', 'Vite', 'Tailwind CSS'],
-    image: '/images/vcollab_new.jpg',
-    link: 'https://vcollab-beta.vercel.app/',
-    locked: false,
   }
 ];
 
@@ -109,6 +96,7 @@ function ProjectCard({ project }) {
             src={project.image}
             alt={project.title}
             className="project-card__image"
+            style={project.contain ? { objectFit: 'contain' } : undefined}
           />
         ) : (
           <div className="project-card__placeholder">
@@ -277,6 +265,32 @@ export default function Projects() {
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
+          <span className="section-label">Featured Case Studies</span>
+          <h2 className="section-title">Applications &amp; Platforms</h2>
+          <p className="section-subtitle">
+            Real mobile apps, dashboards and e-commerce platforms with interactive screenshot walkthroughs
+          </p>
+        </motion.div>
+
+        {/* Featured Projects (MyDay Mobile, MyDay Admin, Haveitall.lk, PickOne.lk, Tuition Management System, VCollab) */}
+        <div className="featured-projects__grid">
+          {FEATURED_PROJECTS.map((p, index) => (
+            <FeaturedProjectCard
+              key={p.slug}
+              project={p}
+              priority={index < 2}
+              index={index}
+            />
+          ))}
+        </div>
+
+        <motion.div
+          className="section-header"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <span className="section-label">What I&apos;ve Built</span>
           <h2 className="section-title">Projects &amp; Learning Journey</h2>
           <p className="section-subtitle">Academic projects and hands-on learning experiences</p>
@@ -288,32 +302,9 @@ export default function Projects() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 'some' }}
         >
           {MAIN_PROJECTS.map((p) => <ProjectCard key={p.title} project={p} />)}
-        </motion.div>
-
-        <motion.div
-          className="section-header"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          style={{ marginTop: '6rem' }}
-        >
-          <span className="section-label">Live Deployments</span>
-          <h2 className="section-title">Web Development Projects</h2>
-        </motion.div>
-
-        {/* Web Development projects */}
-        <motion.div 
-          className="projects__grid"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {WEB_PROJECTS.map((p) => <ProjectCard key={p.title} project={p} />)}
         </motion.div>
 
         {/* ML Practice section */}

@@ -1,27 +1,18 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  SiJavascript, SiReact, SiTailwindcss, SiSpringboot,
-  SiPython, SiC, SiScikitlearn, SiPandas, SiNumpy, 
-  SiJupyter, SiN8N, SiTensorflow, SiPytorch
+import {
+  SiJavascript, SiTypescript, SiDart, SiReact, SiNextdotjs, SiTailwindcss,
+  SiNodedotjs, SiSpringboot, SiSupabase, SiMysql, SiMongodb, SiCloudflare,
+  SiVercel, SiFlutter, SiSqlite, SiPython, SiC, SiScikitlearn, SiPandas,
+  SiNumpy, SiJupyter, SiGooglecolab, SiGit, SiGithub, SiGithubactions,
 } from 'react-icons/si';
 import {
-  FaHtml5, FaJava, FaDatabase, FaChartLine, FaBrain, FaEye
+  FaHtml5, FaJava, FaDatabase, FaChartLine, FaPlug,
+  FaArrowsRotate, FaLayerGroup, FaMobileScreenButton,
 } from 'react-icons/fa6';
 import './CV.css';
 
 const SKILLS = [
-  {
-    category: 'Web Development',
-    color: 'indigo',
-    items: [
-      { name: 'HTML/CSS', icon: FaHtml5 },
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'React', icon: SiReact },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-      { name: 'Spring Boot', icon: SiSpringboot },
-    ],
-  },
   {
     category: 'Programming Languages',
     color: 'indigo',
@@ -29,30 +20,67 @@ const SKILLS = [
       { name: 'Python', icon: SiPython },
       { name: 'Java', icon: FaJava },
       { name: 'JavaScript', icon: SiJavascript },
+      { name: 'TypeScript', icon: SiTypescript },
+      { name: 'Dart', icon: SiDart },
       { name: 'C', icon: SiC },
       { name: 'SQL', icon: FaDatabase },
     ],
   },
   {
-    category: 'AI/ML & Data Science',
+    category: 'Web Development',
     color: 'indigo',
+    items: [
+      { name: 'HTML/CSS', icon: FaHtml5 },
+      { name: 'React', icon: SiReact },
+      { name: 'Next.js', icon: SiNextdotjs },
+      { name: 'Tailwind CSS', icon: SiTailwindcss },
+    ],
+  },
+  {
+    category: 'Backend & Cloud',
+    color: 'indigo',
+    items: [
+      { name: 'Node.js', icon: SiNodedotjs },
+      { name: 'Spring Boot', icon: SiSpringboot },
+      { name: 'REST APIs', icon: FaPlug },
+      { name: 'WebSockets', icon: FaArrowsRotate },
+      { name: 'Supabase (PostgreSQL)', icon: SiSupabase },
+      { name: 'MySQL', icon: SiMysql },
+      { name: 'MongoDB', icon: SiMongodb },
+      { name: 'Cloudflare R2', icon: SiCloudflare },
+      { name: 'Vercel', icon: SiVercel },
+    ],
+  },
+  {
+    category: 'Mobile Development',
+    color: 'indigo',
+    items: [
+      { name: 'Flutter', icon: SiFlutter },
+      { name: 'Riverpod', icon: FaMobileScreenButton },
+      { name: 'Provider', icon: FaLayerGroup },
+      { name: 'Drift/SQLite', icon: SiSqlite },
+    ],
+  },
+  {
+    category: 'AI/ML & Data Science',
+    color: 'violet',
     items: [
       { name: 'Scikit-learn', icon: SiScikitlearn },
       { name: 'Pandas', icon: SiPandas },
       { name: 'NumPy', icon: SiNumpy },
       { name: 'Matplotlib', icon: FaChartLine },
       { name: 'Jupyter', icon: SiJupyter },
-      { name: 'n8n', icon: SiN8N },
+      { name: 'Google Colab', icon: SiGooglecolab },
     ],
   },
   {
-    category: 'Currently Learning',
+    category: 'Practices',
     color: 'violet',
     items: [
-      { name: 'Deep Learning', icon: FaBrain },
-      { name: 'TensorFlow', icon: SiTensorflow },
-      { name: 'PyTorch', icon: SiPytorch },
-      { name: 'Computer Vision', icon: FaEye },
+      { name: 'Git', icon: SiGit },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Clean Architecture', icon: FaLayerGroup },
+      { name: 'CI/CD', icon: SiGithubactions },
     ],
   },
 ];
@@ -72,12 +100,12 @@ const fadeUp = {
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.04 } },
 };
 
 const badgePop = {
-  hidden: { opacity: 0, scale: 0.8 },
-  show:   { opacity: 1, scale: 1, transition: { duration: 0.35 } },
+  hidden: { opacity: 0, scale: 0.92 },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.25 } },
 };
 
 export default function CV() {
@@ -170,7 +198,7 @@ export default function CV() {
         >
           <motion.a
             href="/cv.pdf"
-            download="Vithusan_Vijayakumar_CV.pdf"
+            download="Vithusan_Vijayakumar_CV_FullStack.pdf"
             className="btn btn-primary"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
@@ -195,11 +223,10 @@ export default function CV() {
                 <div>
                   <h4 className="cv__edu-degree">BSc (Hons) in Information Technology</h4>
                   <p className="cv__edu-uni">Sri Lanka Institute of Information Technology (SLIIT)</p>
-                  <p className="cv__edu-spec">Specialization: Artificial Intelligence</p>
+                  <p className="cv__edu-spec">Specialization: Software Engineering</p>
                 </div>
                 <div className="cv__edu-meta">
                   <span className="cv__year">2023 – Present</span>
-                  <span className="cv__semester">3rd Year, 1st Semester</span>
                 </div>
               </div>
               <motion.ul 
@@ -213,10 +240,9 @@ export default function CV() {
                 viewport={{ once: true, amount: 0.5 }}
               >
                 {[
-                  "Focusing on machine learning fundamentals, algorithms, and data structures",
-                  "Completed AI/ML Engineer Stage 1 certification program",
-                  "Active participant in coding competitions and tech workshops",
-                  "Building practical projects to apply theoretical knowledge"
+                  "Focus areas: Software Engineering, Algorithms, Data Structures and Full-Stack Development",
+                  "Applying theoretical knowledge through practical, hands-on projects",
+                  "Completed AI/ML Engineer – Stage 1 certification program"
                 ].map((text, idx) => (
                   <motion.li 
                     key={idx}
@@ -249,7 +275,7 @@ export default function CV() {
                   variants={stagger}
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: 'some' }}
                 >
                   <h4 className="cv__skill-cat">{category}</h4>
                   <div className="cv__skill-badges">

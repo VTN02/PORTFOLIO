@@ -1,0 +1,481 @@
+[
+  {
+    "slug": "myday-mobile",
+    "title": "MyDay",
+    "subtitle": "Personal Productivity & Finance App",
+    "category": "Mobile App",
+    "summary": "A personal productivity and finance application that brings daily planning, tasks, reminders, spending budgets and shared expenses into one mobile experience.",
+    "overview": "MyDay organizes everyday responsibilities in one place, with a dark-mode interface for managing tasks, monitoring progress, creating budgets and splitting outing expenses among friends.",
+    "features": [
+      "Daily dashboard and task planning",
+      "Task scheduling, categories, priority and smart follow-up reminders",
+      "Task performance analytics",
+      "Personal spending budgets and alert thresholds",
+      "Group outing planning, expense splitting and participant balances",
+      "Local SQLite storage and JSON backup/restore",
+      "Android APK update interface"
+    ],
+    "technology": [
+      "Android",
+      "SQLite",
+      "Drift (shown in app)"
+    ],
+    "techNote": "Confirm the app framework and full stack from its source code before listing them. Cloud account sync is marked planned in the screenshot, not a current capability.",
+    "liveUrl": null,
+    "layout": "portrait",
+    "accent": "#1688DB",
+    "gallery": [
+      {
+        "src": "/projects/myday-mobile/01-today-home.webp",
+        "alt": "Today dashboard and quick actions",
+        "caption": "Today dashboard and quick actions",
+        "width": 765,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/02-tasks.webp",
+        "alt": "Task list, priorities and categories",
+        "caption": "Task list, priorities and categories",
+        "width": 737,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/03-create-task.webp",
+        "alt": "Create a task with follow-up reminders",
+        "caption": "Create a task with follow-up reminders",
+        "width": 755,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/04-task-analytics.webp",
+        "alt": "Task performance and completion analytics",
+        "caption": "Task performance and completion analytics",
+        "width": 762,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/05-finance-budgets.webp",
+        "alt": "Spending budgets and progress",
+        "caption": "Spending budgets and progress",
+        "width": 710,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/06-create-budget.webp",
+        "alt": "Create a budget and set alert thresholds",
+        "caption": "Create a budget and set alert thresholds",
+        "width": 772,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/07-create-outing.webp",
+        "alt": "Create an outing and add participants",
+        "caption": "Create an outing and add participants",
+        "width": 805,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/08-outing-overview.webp",
+        "alt": "Group expense and budget overview",
+        "caption": "Group expense and budget overview",
+        "width": 761,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/09-add-expense.webp",
+        "alt": "Record an expense and select participants",
+        "caption": "Record an expense and select participants",
+        "width": 734,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/10-member-shares.webp",
+        "alt": "Member balances and expense activity",
+        "caption": "Member balances and expense activity",
+        "width": 757,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/11-settings.webp",
+        "alt": "Personalization, currency and reminders",
+        "caption": "Personalization, currency and reminders",
+        "width": 748,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      },
+      {
+        "src": "/projects/myday-mobile/12-backup-and-updates.webp",
+        "alt": "Local backup, telemetry settings and APK updates",
+        "caption": "Local backup, telemetry settings and APK updates",
+        "width": 769,
+        "height": 1600,
+        "captureType": "supplied-mobile"
+      }
+    ],
+    "cover": "/projects/myday-mobile/01-today-home.webp",
+    "role": "Project developer — confirm exact contribution before publishing",
+    "status": "Project showcase"
+  },
+  {
+    "slug": "myday-admin",
+    "title": "MyDay Admin Console",
+    "subtitle": "Analytics & Platform Management Dashboard",
+    "category": "Admin Dashboard",
+    "summary": "A web administration console for monitoring MyDay platform activity, app releases, analytics and system management.",
+    "overview": "The console centralizes platform telemetry, application release catalogs and administrative navigation through a desktop-oriented dashboard.",
+    "features": [
+      "Platform metrics and registration overview",
+      "Website reach and app-installation analytics",
+      "APK release catalog and GitHub synchronization interface",
+      "App usage, feature analytics and retention navigation",
+      "User management, system health, audit logs and configuration navigation"
+    ],
+    "technology": [
+      "Web Dashboard",
+      "Supabase Auth (referenced in interface)",
+      "GitHub Releases"
+    ],
+    "techNote": "The admin URL is for reference only. Do not expose it as a public portfolio CTA unless access control and publishing permission are confirmed. Do not claim metrics as project outcomes.",
+    "liveUrl": null,
+    "layout": "landscape",
+    "accent": "#2563EB",
+    "gallery": [
+      {
+        "src": "/projects/myday-admin/01-dashboard.webp",
+        "alt": "Admin dashboard overview",
+        "caption": "Admin dashboard overview",
+        "width": 1357,
+        "height": 932,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/02-apk-releases.webp",
+        "alt": "APK release catalog and version management",
+        "caption": "APK release catalog and version management",
+        "width": 1357,
+        "height": 932,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/03-analytics.webp",
+        "alt": "Website and app analytics overview",
+        "caption": "Website and app analytics overview",
+        "width": 1357,
+        "height": 932,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/04-website-reach.webp",
+        "alt": "Website and public reach analytics",
+        "caption": "Website and public reach analytics",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/05-app-usage.webp",
+        "alt": "App usage and installations analytics",
+        "caption": "App usage and installations analytics",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/06-feature-analytics.webp",
+        "alt": "Feature popularity and adoption",
+        "caption": "Feature popularity and adoption",
+        "width": 1357,
+        "height": 932,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/07-engagement-retention.webp",
+        "alt": "Engagement and retention cohorts",
+        "caption": "Engagement and retention cohorts",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/08-user-management.webp",
+        "alt": "User management — empty account directory",
+        "caption": "User management — empty account directory",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/09-reminder-tunes.webp",
+        "alt": "Reminder tunes catalog",
+        "caption": "Reminder tunes catalog",
+        "width": 1357,
+        "height": 932,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/myday-admin/10-system-health.webp",
+        "alt": "System health diagnostics — actual captured service status",
+        "caption": "System health diagnostics — actual captured service status",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      }
+    ],
+    "cover": "/projects/myday-admin/01-dashboard.webp",
+    "role": "Project developer — confirm exact contribution before publishing",
+    "status": "Project showcase"
+  },
+  {
+    "slug": "haveitall",
+    "title": "Haveitall.lk",
+    "subtitle": "Beauty & Lifestyle E-commerce Website",
+    "category": "E-commerce Website",
+    "summary": "An online retail storefront for discovering skincare, cosmetics and lifestyle products across categories and brands.",
+    "overview": "The storefront combines promotional imagery, product discovery, category filtering, brand navigation and customer ordering options in a unified shopping experience.",
+    "features": [
+      "Promotional homepage and featured categories",
+      "Searchable cosmetics and product catalog",
+      "Category, brand and stock filtering",
+      "Brand discovery",
+      "Product detail, shopping bag and WhatsApp ordering interfaces"
+    ],
+    "technology": [
+      "E-commerce",
+      "Responsive Web UI"
+    ],
+    "techNote": "Confirm exact stack from source. These are genuine desktop viewport captures of the live site. Some product thumbnails and clipped banner text reflect the live website itself and have not been edited.",
+    "liveUrl": "https://haveitall.lk/",
+    "layout": "landscape",
+    "accent": "#0D8EAA",
+    "gallery": [
+      {
+        "src": "/projects/haveitall/01-home.webp",
+        "alt": "Homepage promotional banner",
+        "caption": "Homepage promotional banner",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/02-cosmetics.webp",
+        "alt": "Cosmetics department and product grid",
+        "caption": "Cosmetics department and product grid",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/03-product-detail.webp",
+        "alt": "Product details, gallery and ordering",
+        "caption": "Product details, gallery and ordering",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/04-shop.webp",
+        "alt": "Product catalog and filtering",
+        "caption": "Product catalog and filtering",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/05-brands.webp",
+        "alt": "Brand discovery directory",
+        "caption": "Brand discovery directory",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/06-appliances.webp",
+        "alt": "Appliances department and product grid",
+        "caption": "Appliances department and product grid",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/07-fashion.webp",
+        "alt": "Fashion department and product grid",
+        "caption": "Fashion department and product grid",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/08-skincare.webp",
+        "alt": "Skincare collection and filtering",
+        "caption": "Skincare collection and filtering",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/09-sunscreens.webp",
+        "alt": "Sunscreen collection and filtering",
+        "caption": "Sunscreen collection and filtering",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/10-about.webp",
+        "alt": "Company overview",
+        "caption": "Company overview",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/11-contact.webp",
+        "alt": "Contact and customer support",
+        "caption": "Contact and customer support",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/haveitall/12-return-policy.webp",
+        "alt": "Shipping, return and exchange policy",
+        "caption": "Shipping, return and exchange policy",
+        "width": 1356,
+        "height": 931,
+        "captureType": "viewport"
+      }
+    ],
+    "cover": "/projects/haveitall/01-home.webp",
+    "role": "Project developer — confirm exact contribution before publishing",
+    "status": "Project showcase"
+  },
+  {
+    "slug": "pickone",
+    "title": "PickOne.lk",
+    "subtitle": "Multi-seller E-commerce Marketplace",
+    "category": "Marketplace",
+    "summary": "A Sri Lankan multi-seller shopping marketplace with product discovery, category browsing, independent seller storefronts and flexible ordering.",
+    "overview": "PickOne connects shoppers with independent stores through a shared marketplace experience, with product search, skincare collections, individual product details, shop discovery and order pathways.",
+    "features": [
+      "Multi-category marketplace and promotional homepage",
+      "Brand and category browsing with search and sorting",
+      "Product galleries, variants, stock and pricing",
+      "Wishlist, shopping cart and WhatsApp ordering",
+      "Independent seller shop directory",
+      "Guest checkout and seller-specific payment options (described on the site)",
+      "Seller onboarding and four-step registration wizard",
+      "Seller free trial and subscription plans"
+    ],
+    "technology": [
+      "E-commerce Marketplace",
+      "Responsive Web UI"
+    ],
+    "techNote": "Confirm React/Next.js, Supabase and hosting details against the actual project repository before publishing technical badges. Do not invent adoption or sales metrics.",
+    "liveUrl": "https://pickone.lk/",
+    "layout": "landscape",
+    "accent": "#FF2542",
+    "gallery": [
+      {
+        "src": "/projects/pickone/01-homepage.webp",
+        "alt": "PickOne marketplace homepage",
+        "caption": "PickOne marketplace homepage",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/02-categories.webp",
+        "alt": "Marketplace department directory",
+        "caption": "Marketplace department directory",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/03-skincare-catalog.webp",
+        "alt": "Skincare collection and product browsing",
+        "caption": "Skincare collection and product browsing",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/04-product-details.webp",
+        "alt": "Product detail and ordering interface",
+        "caption": "Product detail and ordering interface",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/05-seller-directory.webp",
+        "alt": "Independent shop discovery",
+        "caption": "Independent shop discovery",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/06-new-arrivals.webp",
+        "alt": "New arrivals product catalog",
+        "caption": "New arrivals product catalog",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/07-offers.webp",
+        "alt": "Offers and featured deals",
+        "caption": "Offers and featured deals",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/08-seller-storefront.webp",
+        "alt": "Public seller storefront, shop profile and products",
+        "caption": "Public seller storefront, shop profile and products",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/09-seller-plans.webp",
+        "alt": "Seller onboarding, free trial and subscription plans",
+        "caption": "Seller onboarding, free trial and subscription plans",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/10-seller-registration.webp",
+        "alt": "Seller registration wizard — shop information",
+        "caption": "Seller registration wizard — shop information",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      },
+      {
+        "src": "/projects/pickone/11-cart.webp",
+        "alt": "Empty shopping cart and product recommendations",
+        "caption": "Empty shopping cart and product recommendations",
+        "width": 1363,
+        "height": 936,
+        "captureType": "viewport"
+      }
+    ],
+    "cover": "/projects/pickone/01-homepage.webp",
+    "role": "Project developer — confirm exact contribution before publishing",
+    "status": "Project showcase"
+  }
+]

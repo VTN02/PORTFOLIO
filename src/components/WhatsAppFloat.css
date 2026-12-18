@@ -61,15 +61,16 @@
 
 @media (max-width: 480px) {
   .whatsapp-float { 
-    bottom: 2.5rem; 
-    right: 1.25rem; 
-    width: 52px; 
-    height: 52px; 
+    bottom: calc(1rem + env(safe-area-inset-bottom)); 
+    right: 0.9rem; 
+    width: 46px; 
+    height: 46px; 
+    -webkit-tap-highlight-color: transparent;
     transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
   }
 
   body.is-scrolling .whatsapp-float {
-    transform: translateX(40px) scale(0.85) !important;
-    opacity: 0.5 !important;
+    transform: translateX(32px) scale(0.85) !important;
+    opacity: 0.4 !important;
   }
 }

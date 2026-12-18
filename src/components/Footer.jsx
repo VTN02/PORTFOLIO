@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope } from 'react-icons/fa6';
+import { navigateToHomeSection } from '../utils/router';
 import './Footer.css';
 
 const SOCIALS = [
@@ -42,7 +43,16 @@ export default function Footer() {
             <ul className="footer__nav">
               {NAV_LINKS.map(link => (
                 <li key={link.label}>
-                  <a href={link.href} className="footer__nav-link">{link.label}</a>
+                  <a
+                    href={`/${link.href}`}
+                    className="footer__nav-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToHomeSection(link.href.replace('#', ''));
+                    }}
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>
