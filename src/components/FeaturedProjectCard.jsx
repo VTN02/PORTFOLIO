@@ -1,7 +1,10 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FaArrowRight, FaArrowUpRightFromSquare, FaImages, FaLock } from 'react-icons/fa6';
 import { navigate } from '../utils/router';
 import './FeaturedProjectCard.css';
+
+const AUTOPLAY_MS = 2000;
 
 const cardVariant = {
   hidden: { opacity: 0, y: 28 },
@@ -16,10 +19,69 @@ const cardVariant = {
   }),
 };
 
+const slideVariants = {
+  enter: { x: '100%', opacity: 0.35 },
+  center: { x: '0%', opacity: 1 },
+  exit: { x: '-100%', opacity: 0.35 },
+};
+
+const slideTransition = {
+  x: { type: 'tween', duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+  opacity: { duration: 0.32, ease: 'easeOut' },
+};
+
 export default function FeaturedProjectCard({ project, priority = false, index = 0 }) {
   const isPortrait = project.layout === 'portrait';
-  const coverWidth = project.coverMeta?.width;
-  const coverHeight = project.coverMeta?.height;
+  const prefersReducedMotion = useReducedMotion();
+  const mediaRef = useRef(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(priority);
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Order slides starting with the configured cover image
+  const slides = useMemo(() => {
+    const gallery = project.gallery || [];
+    if (gallery.length === 0) return [];
+    const coverIdx = gallery.findIndex((item) => item.src === project.cover);
+    if (coverIdx <= 0) return gallery;
+    return [gallery[coverIdx], ...gallery.slice(0, coverIdx), ...gallery.slice(coverIdx + 1)];
+  }, [project.cover, project.gallery]);
+
+  const totalSlides = slides.length;
+  const currentSlide = slides[activeIndex] || project.coverMeta;
+
+  // Only cycle & preload when card is in view (saves bandwidth and CPU)
+  useEffect(() => {
+    const el = mediaRef.current;
+    if (!el || totalSlides <= 1 || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [totalSlides]);
+
+  // Preload next image so each 2s transition is instant and smooth
+  useEffect(() => {
+    if (!isVisible || totalSlides <= 1 || typeof window === 'undefined') return;
+    const nextSrc = slides[(activeIndex + 1) % totalSlides]?.src;
+    if (!nextSrc) return;
+    const img = new window.Image();
+    img.decoding = 'async';
+    img.src = nextSrc;
+  }, [isVisible, activeIndex, slides, totalSlides]);
+
+  // Auto-advance every 2s when visible, not hovered, tab active, and motion allowed
+  useEffect(() => {
+    if (!isVisible || isHovered || prefersReducedMotion || totalSlides <= 1) return;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      setActiveIndex((prev) => (prev + 1) % totalSlides);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, [isVisible, isHovered, prefersReducedMotion, totalSlides]);
 
   const handleOpenProject = (e) => {
     // Allow modified clicks (open in new tab) to use the real href
@@ -42,23 +104,47 @@ export default function FeaturedProjectCard({ project, priority = false, index =
       whileHover={{ y: -6 }}
     >
       <a
+        ref={mediaRef}
         href={project.route}
         onClick={handleOpenProject}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         className={`fp-card__media ${isPortrait ? 'fp-card__media--portrait' : 'fp-card__media--landscape'}`}
         aria-label={`View ${project.displayTitle} project details`}
       >
         <div className="fp-card__media-glow" aria-hidden="true" />
-        <div className={`fp-card__frame ${isPortrait ? 'fp-card__frame--portrait' : 'fp-card__frame--landscape'}`}>
-          <img
-            src={project.cover}
-            alt={project.cardCoverAlt || project.coverMeta?.alt || project.displayTitle}
-            width={coverWidth}
-            height={coverHeight}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={priority ? 'high' : 'auto'}
-            className="fp-card__image"
-          />
+        <div
+          className={`fp-card__frame ${isPortrait ? 'fp-card__frame--portrait' : 'fp-card__frame--landscape'}`}
+          style={
+            !isPortrait && project.coverMeta?.width && project.coverMeta?.height
+              ? { aspectRatio: `${project.coverMeta.width} / ${project.coverMeta.height}` }
+              : isPortrait && project.coverMeta?.width && project.coverMeta?.height
+                ? { aspectRatio: `${project.coverMeta.width} / ${project.coverMeta.height}` }
+                : undefined
+          }
+        >
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={currentSlide?.src}
+              src={currentSlide?.src}
+              alt={
+                activeIndex === 0
+                  ? project.cardCoverAlt || currentSlide?.alt || project.displayTitle
+                  : currentSlide?.alt || currentSlide?.caption || project.displayTitle
+              }
+              width={currentSlide?.width}
+              height={currentSlide?.height}
+              loading={priority && activeIndex === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={priority && activeIndex === 0 ? 'high' : 'auto'}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={slideTransition}
+              className="fp-card__image"
+            />
+          </AnimatePresence>
         </div>
 
         <span
@@ -66,7 +152,11 @@ export default function FeaturedProjectCard({ project, priority = false, index =
           aria-label={`${project.screenCount} ${project.screenCount === 1 ? 'screenshot' : 'screenshots'}`}
         >
           <FaImages size={12} aria-hidden="true" />
-          <span>{project.screenCount} {project.screenCount === 1 ? 'screen' : 'screens'}</span>
+          <span>
+            {totalSlides > 1
+              ? `${activeIndex + 1} / ${project.screenCount}`
+              : '1 screen'}
+          </span>
         </span>
       </a>
 

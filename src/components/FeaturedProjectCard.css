@@ -91,8 +91,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+  max-width: 100%;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Bounded portrait preview frame for mobile screenshot */
@@ -100,7 +102,6 @@
   height: 100%;
   width: auto;
   max-width: 100%;
-  padding: 0.2rem;
   border-radius: 14px;
   background: rgba(5, 8, 22, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -108,20 +109,23 @@
 }
 
 .fp-card__frame--landscape {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .fp-card__image {
+  position: absolute;
+  inset: 0;
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   border-radius: inherit;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .fp-card__frame--landscape .fp-card__image {
@@ -131,15 +135,14 @@
 }
 
 .fp-card__frame--portrait .fp-card__image {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-height: 100%;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: inherit;
 }
 
-.fp-card:hover .fp-card__image {
-  transform: scale(1.025);
+.fp-card:hover .fp-card__frame {
+  transform: scale(1.02);
 }
 
 .fp-card__count {
