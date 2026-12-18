@@ -229,19 +229,20 @@ const ADDITIONAL_PROJECTS = [
     slug: 'vcollab',
     title: 'VCollab',
     displayTitle: 'VCollab',
-    subtitle: 'Team & Community Collaboration Platform',
-    category: 'Web Platform',
+    subtitle: 'Student–Developer Social & Project Showcase Platform',
+    category: 'Social & Collaboration Platform',
     summary:
-      'A collaborative platform for teams. Features modern dashboard interfaces, interactive tools, and real-time synchronization.',
+      'VCollab is a social platform connecting students with developers—helping students explore project ideas, collaborate, or purchase ready projects, while giving developers a space to showcase their work.',
     overview:
-      'VCollab is a collaborative web platform for teams and builders to share projects, resources, posts, and blogs through modern dashboard interfaces, interactive tools, and real-time synchronization.',
+      'Built like a social network for students and builders, VCollab bridges learners who need project ideas, guidance, or ready-made solutions with developers looking to showcase their completed work. Students can discover active community projects, browse shared resources, posts, and blogs, and connect directly with developers.',
     features: [
-      'Modern collaborative dashboard interfaces',
-      'Interactive tools and real-time synchronization',
-      'Community project discovery and sharing',
-      'Resources, Posts and Blogs sections',
-      'Account sign-in and free account registration',
-      'Assistant interface ("Ask VCollab AI") visible in showcase',
+      'Student-to-developer social connection',
+      'Developer project showcase and community feed',
+      'Project discovery for ideas, inspiration, or purchasing projects',
+      'Shared Resources, Posts, and Blogs hubs',
+      'User sign-in and free account creation',
+      'Modern dashboard interfaces with interactive tools',
+      'Built-in assistant interface ("Ask VCollab AI")',
     ],
     technology: ['React', 'Vite', 'Tailwind CSS'],
     technologyNote:
@@ -272,10 +273,10 @@ const ADDITIONAL_PROJECTS = [
     ],
     role: 'Project developer — confirm exact contribution before publishing',
     status: 'Project showcase',
-    metaTitle: 'VCollab — Collaboration Platform | Vithusan Vijayakumar',
+    metaTitle: 'VCollab — Student & Developer Project Platform | Vithusan Vijayakumar',
     metaDescription:
-      'Explore VCollab, a collaborative web platform built with React, Vite and Tailwind CSS featuring modern dashboards, interactive tools and real-time sync.',
-    cardCoverAlt: 'VCollab platform displayed on a laptop screen',
+      'Explore VCollab, a social platform built with React, Vite and Tailwind CSS connecting students with developers to showcase projects, share ideas and discover ready-made solutions.',
+    cardCoverAlt: 'VCollab student and developer platform displayed on a laptop screen',
   },
 ];
 

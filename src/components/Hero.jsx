@@ -196,7 +196,7 @@ export default function Hero() {
             <div className="portrait-ring portrait-ring--2" aria-hidden="true" />
             <div className="portrait-glow" aria-hidden="true" />
             <img
-              src="/hero.jpg"
+              src="/hero-portrait.webp"
               alt="Vithusan Vijayakumar"
               className="portrait-img"
               loading="eager"
