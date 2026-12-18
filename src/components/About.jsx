@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import './About.css';
 
 const INFO = [
-  { icon: '🎓', label: 'Current Status', value: '3rd Year, 1st Semester — AI Specialization' },
+  { icon: '🎓', label: 'Current Status', value: '3rd Year, 1st Semester — Software Engineering Specialization' },
   { icon: '🏛️', label: 'Education', value: 'BSc (Hons) in IT — SLIIT' },
-  { icon: '🔬', label: 'Learning Focus', value: 'Machine Learning, Python, Data Science' },
+  { icon: '💻', label: 'Learning Focus', value: 'Full-Stack Web, Mobile Development, AI/ML' },
   { icon: '📧', label: 'Email', value: 'vijayakumarvithusan2912@gmail.com' },
   { icon: '📍', label: 'Location', value: 'Colombo, Sri Lanka' },
 ];
@@ -38,7 +38,7 @@ export default function About() {
         >
           <span className="section-label">Who I Am</span>
           <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">AI Enthusiast &amp; Aspiring Machine Learning Engineer</p>
+          <p className="section-subtitle">Aspiring Software Engineer &amp; Full-Stack Developer</p>
         </motion.div>
 
         <div className="about__grid">
@@ -52,7 +52,7 @@ export default function About() {
           >
             <h3 className="about__subheading">My Academic Journey</h3>
             <p className="about__intro">
-              I am an AI Enthusiast deeply passionate about machine learning, algorithms, and intelligent systems. I believe in hands-on exploration to understand how these technologies work.
+              I am a Software Engineering undergraduate passionate about building reliable full-stack web platforms, cross-platform mobile applications, and practical intelligent systems through hands-on development.
             </p>
 
             <motion.div
@@ -78,7 +78,7 @@ export default function About() {
                   <h4 className="timeline-title">BSc (Hons) in IT</h4>
                   <p className="timeline-school">Sri Lanka Institute of Information Technology (SLIIT)</p>
                   <p className="timeline-desc">
-                    Specialising in Artificial Intelligence. Currently in my 3rd year, 1st Semester. Building a strong foundation in machine learning, algorithms, and intelligent systems development.
+                    Specialising in Software Engineering. Currently in my 3rd year, 1st Semester. Building a strong foundation in software engineering, algorithms, data structures, and full-stack development.
                   </p>
                 </div>
               </motion.div>
