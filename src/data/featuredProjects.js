@@ -430,6 +430,93 @@ function enrichProject(project) {
   };
 }
 
+const PERSONAL_PORTFOLIO_PROJECT = {
+  slug: 'personal-portfolio',
+  title: 'Personal Portfolio Website',
+  displayTitle: 'Personal Portfolio Website',
+  subtitle: 'Interactive Developer Portfolio & AI Assistant',
+  category: 'Web Application',
+  summary:
+    'A modern, responsive personal portfolio website showcasing live web platforms, mobile apps, skills and CV—featuring dedicated project galleries, an AI assistant via serverless Groq proxy, and an automated contact workflow.',
+  overview:
+    'Built with React and Vite with Framer Motion animations, this portfolio combines a dark glassmorphism design system, reusable project detail routes with auto-sliding uncropped screenshot galleries and fullscreen lightbox, a Firestore-backed contact form wired to n8n automation, and an AI portfolio assistant powered by Groq via a secure Vercel serverless endpoint (/api/chat).',
+  features: [
+    'Responsive dark glassmorphism UI with custom Framer Motion animations',
+    'Dynamic project detail pages with client-side routing and per-page SEO metadata',
+    'Reusable auto-sliding screenshot gallery with swipe navigation, thumbnails and fullscreen lightbox',
+    'AI portfolio chatbot powered by Groq API through a secure Vercel serverless proxy (/api/chat)',
+    'Automated contact form backed by Firebase Firestore and n8n webhook notifications',
+    'Structured CV & Technical Skills showcase with downloadable Full-Stack PDF resume',
+    'Mobile-responsive navigation drawer, floating WhatsApp shortcut and reduced-motion support',
+  ],
+  technology: ['React', 'Vite', 'Framer Motion', 'Firebase', 'n8n', 'Groq API', 'Vercel'],
+  technologyNote:
+    'Verified directly from the portfolio source repository (package.json, api/chat.js, src/lib/firebase.js, src/components/Contact.jsx and vercel.json).',
+  statusNote:
+    'Screenshots are live desktop viewport captures of this portfolio website.',
+  liveUrl: 'https://vtnport.vercel.app/',
+  layout: 'landscape',
+  accent: '#6366F1',
+  cover: '/projects/personal-portfolio/01-hero.webp',
+  gallery: [
+    {
+      src: '/projects/personal-portfolio/01-hero.webp',
+      alt: 'Personal Portfolio Website hero section with animated typing title, navigation pill and portrait',
+      caption: 'Hero section with glass navbar, portrait and quick actions',
+      width: 1440,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/personal-portfolio/02-about.webp',
+      alt: 'About Me section showing Software Engineering specialization, academic timeline and info cards',
+      caption: 'About Me section with Software Engineering academic timeline',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/personal-portfolio/03-projects.webp',
+      alt: 'Live - Applications & Platforms featured project cards grid with auto-sliding previews',
+      caption: 'Live - Applications & Platforms featured project showcase',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/personal-portfolio/04-cv.webp',
+      alt: 'Curriculum Vitae section with PDF download button and education card',
+      caption: 'Curriculum Vitae with Full-Stack PDF download and education',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/personal-portfolio/05-contact.webp',
+      alt: 'Contact section with email, LinkedIn, GitHub links and Firestore/n8n message form',
+      caption: 'Contact section with Firebase Firestore and n8n automated form',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/personal-portfolio/06-project-detail.webp',
+      alt: 'Project detail page showing PickOne.lk hero header and interactive screenshot gallery',
+      caption: 'Reusable project detail page and interactive screenshot gallery',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+  ],
+  role:
+    'Creator & developer: designed and built the responsive React + Vite portfolio, created reusable project detail pages and uncropped screenshot galleries, integrated Firebase Firestore + n8n contact automation, and moved the Groq AI chatbot behind a secure Vercel serverless API endpoint.',
+  status: 'Project showcase',
+  metaTitle: 'Personal Portfolio Website — React & Vite | Vithusan Vijayakumar',
+  metaDescription:
+    'Explore Vithusan Vijayakumar’s interactive developer portfolio built with React, Vite, Framer Motion, Firebase, n8n and a serverless Groq AI assistant.',
+  cardCoverAlt: 'Personal Portfolio Website hero screen showing Vithusan Vijayakumar',
+};
+
 const PROJECT_ORDER = [
   'myday-mobile',
   'pickone',
@@ -437,6 +524,7 @@ const PROJECT_ORDER = [
   'haveitall',
   'tuition-management-system',
   'myday-admin',
+  'personal-portfolio',
   'vcollab',
 ];
 
@@ -461,6 +549,7 @@ const allFeaturedProjects = [
     });
   }),
   enrichProject(PICKONE_ADMIN_PROJECT),
+  enrichProject(PERSONAL_PORTFOLIO_PROJECT),
   ...ADDITIONAL_PROJECTS.map(enrichProject),
 ];
 

@@ -13,7 +13,6 @@ import CV from './components/CV';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
-import Chatbot from './components/Chatbot';
 import { getFeaturedProjectBySlug } from './data/featuredProjects';
 import { useRoute, parseRoute, resetPageMeta } from './utils/router';
 
@@ -96,7 +95,7 @@ export default function App() {
 
           <Footer />
           <WhatsAppFloat />
-          <Chatbot />
+          {/* Chatbot temporarily hidden — re-enable ./components/Chatbot when ready */}
           <Analytics />
         </>
       )}

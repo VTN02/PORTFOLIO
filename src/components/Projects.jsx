@@ -23,13 +23,6 @@ const MAIN_PROJECTS = [
     repo: 'https://github.com/VTN02/bikerentalsystem',
   },
   {
-    title: 'Personal Portfolio Website',
-    desc: 'A modern, responsive portfolio website showcasing projects, skills, and learning journey. Features an AI chatbot powered by Groq API and an automated contact form managed by n8n workflows.',
-    tech: ['Next.js', 'React', 'Firebase', 'n8n', 'Groq API'],
-    image: '/images/portfolio_new.png',
-    repo: 'https://github.com/VTN02/VTN_PORTFOLIO',
-  },
-  {
     title: 'Retail Management App',
     desc: 'A comprehensive mobile solution for retail shops featuring user, supplier, product, order, and credit customer management. Integrates AI-powered sales and demand prediction capabilities to optimize operations.',
     tech: ['React Native', 'Node.js', 'MongoDB Atlas', 'Railway', 'AI/ML'],
@@ -266,13 +259,13 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <span className="section-label">Featured Case Studies</span>
-          <h2 className="section-title">Applications &amp; Platforms</h2>
+          <h2 className="section-title">Live - Applications &amp; Platforms</h2>
           <p className="section-subtitle">
             Real mobile apps, dashboards and e-commerce platforms with interactive screenshot walkthroughs
           </p>
         </motion.div>
 
-        {/* Featured Projects (MyDay, PickOne.lk, PickOne Admin App, Haveitall.lk, Tuition, MyDay Dashboard, VCollab) */}
+        {/* Featured Projects (MyDay, PickOne.lk, PickOne Admin App, Haveitall.lk, Tuition, MyDay Dashboard, Personal Portfolio, VCollab) */}
         <div className="featured-projects__grid">
           {FEATURED_PROJECTS.map((p, index) => (
             <FeaturedProjectCard

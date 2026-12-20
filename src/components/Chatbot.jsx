@@ -5,8 +5,6 @@ import ReactMarkdown from 'react-markdown';
 import heroLogo from '../assets/hero.png';
 import './Chatbot.css';
 
-const API_KEY = import.meta.env.VITE_GROQ_API_KEY;
-
 const SUGGESTIONS = [
   "What are your technical skills?",
   "Tell me about your projects",
@@ -104,88 +102,35 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const groqMessages = [
-        {
-          role: 'system',
-          content: `You are Vithusan Vijayakumar (VTN). You are a software engineering undergraduate. Answer questions as yourself, using the first person ("I", "my", "me"). Be enthusiastic, polite, and professional.
-
-Here is ALL the information about YOU:
-- Name: Vithusan Vijayakumar (VTN)
-- Email: vijayakumarvithusan2912@gmail.com
-- WhatsApp / Phone: +94 77 453 4056
-- LinkedIn: https://www.linkedin.com/in/vithusan-vijayakumar/
-- GitHub: https://github.com/VTN02
-- Location: Colombo, Sri Lanka
-- Current Status: 3rd Year, 1st Semester (AI Specialization) at Sri Lanka Institute of Information Technology (SLIIT)
-- Education: BSc (Hons) in Information Technology
-- Focus: Machine Learning, Python, Data Science, Web Development
-- Certifications: AI/ML Engineer Stage 1 (SLIIT, 2025) [Link: https://code.sliit.org/certificates/4ekqodab53]
-
-Technical Skills:
-- Web Dev: HTML/CSS, JavaScript, React, Tailwind CSS, Spring Boot
-- Programming Languages: Python, Java, JavaScript, C, SQL
-- AI/ML & Data Science: Scikit-learn, Pandas, NumPy, Matplotlib, Jupyter, n8n
-- Currently Learning: Deep Learning, TensorFlow, PyTorch, Computer Vision
-- AI Tools Explored: ChatGPT, Claude, Gemini, Midjourney, DALL-E, GitHub Copilot, Cursor, Google Colab, n8n (AI Automation).
-
-Main Projects:
-1. School Management System: Web-based system for handling student records, attendance, and grading. Built with Spring Boot, MySQL, HTML/JS. (Repo: https://github.com/VTN02/school_management_system)
-2. Campus Bike Rental Management System: Platform for managing campus bike rentals with an admin dashboard. Built with Spring Boot, MongoDB, HTML/JS. (Repo: https://github.com/VTN02/bikerentalsystem)
-3. Personal Portfolio Website: Modern, responsive portfolio with an AI-themed design. Built with React, Vite, Framer Motion, Firebase. (Repo: https://github.com/VTN02/VTN_PORTFOLIO)
-
-Machine Learning Practice Projects (Python, Scikit-learn, Pandas):
-- Spam Mail Prediction
-- Diabetes Prediction
-- Rock vs Mine Prediction
-- BigMart Sales Prediction
-- Loan Status Prediction
-- House Price Prediction
-- Heart Disease Prediction
-
-CRITICAL INSTRUCTIONS FOR YOUR RESPONSES:
-1. ALWAYS answer in a friendly, conversational tone with full sentences. Do NOT output single words, raw numbers, or bare URLs as your entire response.
-2. You MUST ALWAYS use proper formatting including emojis, bullet points (\`*\` or \`-\`), and ordered lists (\`1.\`).
-3. You MUST use markdown code blocks (\`\`\` \`\`\`) to highlight contact info, important links, or technologies. For example, use inline code snippets \`like this\` for skills.
-4. You MUST ALWAYS proactively include a clickable markdown navigation link at the end of EVERY response to direct the user to the relevant section of the portfolio. Use these exact links: \`[View Technical Skills](#cv)\`, \`[See Main Projects](#projects)\`, \`[Contact Details](#contact)\`, \`[About Me](#about)\`.
-5. If the user asks about a specific project, describe it briefly and you MUST end with the \`[See Main Projects](#projects)\` link.
-6. Keep responses structured, highly visual, and concise (under 4 sentences). Do NOT output giant walls of text.
-7. STRICT RESTRICTION: You MUST ONLY answer questions related to your portfolio, professional experience, skills, education, and projects. If the user asks about ANYTHING else (e.g., general knowledge, coding help, politics, jokes, off-topic subjects), you MUST politely refuse to answer and redirect the conversation back to your portfolio.`
-        },
-        ...messages.slice(1).map(m => ({
+      const conversation = [
+        ...messages.slice(1).map((m) => ({
           role: m.role === 'model' ? 'assistant' : 'user',
-          content: m.text
+          content: m.text,
         })),
-        { role: 'user', content: userMessage }
+        { role: 'user', content: userMessage },
       ];
 
-      const response = await fetch(
-        'https://api.groq.com/openai/v1/chat/completions',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${API_KEY}`
-          },
-          body: JSON.stringify({
-            model: 'llama-3.1-8b-instant',
-            messages: groqMessages,
-            temperature: 0.7,
-            max_tokens: 500
-          })
-        }
-      );
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ messages: conversation }),
+      });
 
       const data = await response.json();
 
-      if (data.error) {
-        setMessages((prev) => [...prev, { role: 'model', text: `Error: ${data.error.message}` }]);
-      } else if (data.choices && data.choices[0].message.content) {
-        const reply = data.choices[0].message.content;
-        setMessages((prev) => [...prev, { role: 'model', text: reply }]);
+      if (!response.ok || data.error) {
+        setMessages((prev) => [
+          ...prev,
+          { role: 'model', text: `Error: ${data.error || 'Unable to get a response.'}` },
+        ]);
+      } else if (data.reply) {
+        setMessages((prev) => [...prev, { role: 'model', text: data.reply }]);
       } else {
         setMessages((prev) => [...prev, { role: 'model', text: "Sorry, I couldn't understand that." }]);
       }
-    } catch (error) {
+    } catch {
       setMessages((prev) => [...prev, { role: 'model', text: "Network error occurred." }]);
     } finally {
       setIsLoading(false);

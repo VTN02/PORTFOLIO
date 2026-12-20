@@ -15,7 +15,7 @@ export default function Loader() {
           <div className="loader-ring loader-ring--1" />
           <div className="loader-ring loader-ring--2" />
           <div className="loader-glow" />
-          <img src="/hero.jpg" alt="Loading..." className="loader-img" />
+          <img src="/hero-portrait.webp" alt="Loading..." className="loader-img" />
         </div>
       </div>
     </motion.div>
