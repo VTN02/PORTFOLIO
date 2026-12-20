@@ -129,7 +129,7 @@
 /* Portrait phone frame: hugs screenshot ratio cleanly without empty outer bars */
 .gallery__stage--portrait {
   height: clamp(380px, 66vh, 620px);
-  aspect-ratio: 755 / 1600;
+  aspect-ratio: var(--stage-aspect, 755 / 1600);
   max-width: min(100%, 320px);
   padding: 0;
   border-radius: 22px;

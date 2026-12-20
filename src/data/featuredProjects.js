@@ -139,6 +139,146 @@ const PROJECT_OVERRIDES = {
   },
 };
 
+const PICKONE_ADMIN_PROJECT = {
+  slug: 'pickone-admin',
+  title: 'PickOne.lk Admin Console',
+  displayTitle: 'PickOne.lk Admin Console App',
+  subtitle: 'Companion Android Marketplace Admin App',
+  category: 'Mobile Application & Admin Console',
+  summary:
+    'A companion Flutter mobile application for managing PickOne.lk on the go—monitoring live views, impressions and clicks, orders, approval queues, and the official shop catalog.',
+  overview:
+    'Built with Flutter and Dart as the companion mobile admin console for PickOne.lk, this app shares a typed /api/v1 backend and PostgreSQL database with the web marketplace. It features dual Admin mode and pickone.lk Shop Mode navigation, live traffic and product CTR analytics with 3-second auto-refresh, inline product management and CSV import, a marketplace moderation approval centre, order tracking, and real-time order notifications.',
+  features: [
+    'Admin overview dashboard with live traffic, impressions, clicks and product counts',
+    'Dual mode switcher between marketplace Admin mode and pickone.lk official Shop Mode',
+    'Real-time analytics with 3s auto-refresh, CTR tracking, 7-day order chart and CSV export',
+    'Product performance breakdown and most-clicked products modal',
+    'Product catalog management with search, status tabs, inline edits and CSV import',
+    'Marketplace approval centre for seller accounts, products, banners, payment proofs and profile edits',
+    'Orders view with customer, delivery, item and payment detail inspection',
+    'Official shop profile editor with COD and bank transfer toggles plus public product grid',
+    'Dedicated navigation drawers for Admin mode and official Shop Mode workflows',
+    'Activity notifications hub with unread/order filters and direct notification-to-order navigation',
+    'Secure admin session authentication and live WebSocket synchronization',
+  ],
+  technology: ['Flutter', 'Dart', 'Provider', 'REST API', 'WebSockets', 'PostgreSQL'],
+  technologyNote:
+    'Verified from Vithusan Vijayakumar’s Full-Stack CV (PickOne Admin Mobile App — Flutter, Dart, Provider, REST API, WebSockets, PostgreSQL).',
+  statusNote:
+    'Internal mobile administration app — kept private with no public download or admin URL exposed. Screenshots reflect actual capture-time data (empty approval queue and order list, live view/click counts, and developer avatar).',
+  isPrivateUrl: true,
+  liveUrl: null,
+  layout: 'portrait',
+  accent: '#FF2542',
+  cover: '/projects/pickone-admin/01-admin-overview.webp',
+  gallery: [
+    {
+      src: '/projects/pickone-admin/01-admin-overview.webp',
+      alt: 'PickOne Admin mobile overview showing live views, impressions, clicks, product counts and pending approvals queue',
+      caption: 'Admin overview dashboard with live traffic metrics and quick actions',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/02-analytics-overview.webp',
+      alt: 'Real-time analytics screen with 3-second auto-refresh badge, CTR metrics, 7-day order chart and Export CSV button',
+      caption: 'Real-time analytics with CTR metrics, 7-day chart and CSV export',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/03-product-performance.webp',
+      alt: 'Product performance list showing product thumbnails, SKUs and Approved status badges',
+      caption: 'Product performance list with approval status indicators',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/04-most-clicked-products.webp',
+      alt: 'Most clicked products bottom sheet modal showing product views and click counts',
+      caption: 'Most-clicked products breakdown modal',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/05-products-management.webp',
+      alt: 'Products management screen with Import CSV, Add product, status filter tabs, search and product table',
+      caption: 'Catalog management with status filters, search and CSV import',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/06-approval-centre.webp',
+      alt: 'Marketplace moderation approval centre covering seller accounts, products, banners, payment proofs and seller detail changes',
+      caption: 'Approval centre for sellers, products, banners and payment proofs',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/07-orders.webp',
+      alt: 'Admin orders screen displaying empty state ready for customer checkout orders',
+      caption: 'Orders view for inspecting customer, delivery and payment details',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/08-official-shop-drawer.webp',
+      alt: 'Official pickone.lk Shop Mode navigation drawer listing Dashboard, Products, Orders, Analytics, Offers, Banners, CSV import and Staff',
+      caption: 'Official pickone.lk Shop Mode navigation drawer',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/09-admin-drawer.webp',
+      alt: 'Marketplace Admin mode navigation drawer with Overview, Catalogue & Shops, Approvals & Orders, and Payments & Growth sections',
+      caption: 'Marketplace Admin mode navigation drawer',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/10-official-shop-profile.webp',
+      alt: 'Official pickone.lk verified shop profile showing location, Edit button, COD and bank transfer options and public product preview',
+      caption: 'Official verified shop profile and payment options',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/11-official-shop-products.webp',
+      alt: 'Official shop public products grid showing skincare and beauty items with LKR prices',
+      caption: 'Official shop public products grid with LKR pricing',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+    {
+      src: '/projects/pickone-admin/12-notifications.webp',
+      alt: 'Activity notifications hub with Mark all as read, All updates/Unread/Orders filters and recent order notifications',
+      caption: 'Activity notifications hub with order alerts and filters',
+      width: 1080,
+      height: 2340,
+      captureType: 'supplied-mobile',
+    },
+  ],
+  role:
+    'Developer: built the companion Flutter/Dart Android admin app sharing a typed /api/v1 backend and PostgreSQL database with PickOne.lk, implemented secure admin session authentication, live WebSocket synchronization and direct notification-to-order navigation, and built mobile dashboards for website views, product clicks, orders and seller/product approval queues.',
+  status: 'Project showcase',
+  metaTitle: 'PickOne.lk Admin Console App — Flutter | Vithusan Vijayakumar',
+  metaDescription:
+    'Explore the PickOne.lk Admin Console mobile app built with Flutter and Dart featuring live marketplace analytics, product management, approval queues, orders and notifications.',
+  cardCoverAlt: 'PickOne.lk Admin Console mobile app overview screen showing live views, impressions, clicks and pending approvals',
+};
+
 const ADDITIONAL_PROJECTS = [
   {
     slug: 'tuition-management-system',
@@ -290,7 +430,17 @@ function enrichProject(project) {
   };
 }
 
-export const FEATURED_PROJECTS = [
+const PROJECT_ORDER = [
+  'myday-mobile',
+  'pickone',
+  'pickone-admin',
+  'haveitall',
+  'tuition-management-system',
+  'myday-admin',
+  'vcollab',
+];
+
+const allFeaturedProjects = [
   ...rawProjects.map((project) => {
     const override = PROJECT_OVERRIDES[project.slug] || {};
     // Intentionally omit referenceUrl so private/unverified admin URLs are never exposed
@@ -310,8 +460,17 @@ export const FEATURED_PROJECTS = [
       role: override.role || project.role,
     });
   }),
+  enrichProject(PICKONE_ADMIN_PROJECT),
   ...ADDITIONAL_PROJECTS.map(enrichProject),
 ];
+
+export const FEATURED_PROJECTS = [...allFeaturedProjects].sort((a, b) => {
+  const indexA = PROJECT_ORDER.indexOf(a.slug);
+  const indexB = PROJECT_ORDER.indexOf(b.slug);
+  const rankA = indexA === -1 ? PROJECT_ORDER.length : indexA;
+  const rankB = indexB === -1 ? PROJECT_ORDER.length : indexB;
+  return rankA - rankB;
+});
 
 export function getFeaturedProjectBySlug(slug) {
   return FEATURED_PROJECTS.find((p) => p.slug === slug) || null;

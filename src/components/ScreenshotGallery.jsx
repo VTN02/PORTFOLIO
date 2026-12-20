@@ -282,7 +282,9 @@ export default function ScreenshotGallery({
 
         <div
           className={`gallery__stage ${isPortrait ? 'gallery__stage--portrait' : 'gallery__stage--landscape'}`}
-          style={isPortrait ? undefined : { '--stage-aspect': stageAspect || '16 / 10' }}
+          style={{
+            '--stage-aspect': stageAspect || (isPortrait ? '9 / 19.5' : '16 / 10'),
+          }}
         >
           <AnimatePresence initial={false} custom={direction}>
             <motion.button

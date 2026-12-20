@@ -272,7 +272,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        {/* Featured Projects (MyDay Mobile, MyDay Admin, Haveitall.lk, PickOne.lk, Tuition Management System, VCollab) */}
+        {/* Featured Projects (MyDay, PickOne.lk, PickOne Admin App, Haveitall.lk, Tuition, MyDay Dashboard, VCollab) */}
         <div className="featured-projects__grid">
           {FEATURED_PROJECTS.map((p, index) => (
             <FeaturedProjectCard
