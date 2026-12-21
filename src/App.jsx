@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import './index.css';
@@ -8,13 +8,14 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
-import ProjectDetail from './components/ProjectDetail';
 import CV from './components/CV';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import { getFeaturedProjectBySlug } from './data/featuredProjects';
 import { useRoute, parseRoute, resetPageMeta } from './utils/router';
+
+const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 
 
 
@@ -28,7 +29,7 @@ export default function App() {
 
   useEffect(() => {
     if (!loading) return;
-    const timer = setTimeout(() => setLoading(false), 2200);
+    const timer = setTimeout(() => setLoading(false), 700);
     return () => clearTimeout(timer);
   }, [loading]);
 
@@ -81,7 +82,9 @@ export default function App() {
           {/* Main content */}
           <main>
             {isProjectPage ? (
-              <ProjectDetail key={`project-${route.slug}`} project={activeProject} />
+              <Suspense fallback={null}>
+                <ProjectDetail key={`project-${route.slug}`} project={activeProject} />
+              </Suspense>
             ) : (
               <div key="home-page">
                 <Hero />

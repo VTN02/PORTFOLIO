@@ -10,7 +10,7 @@ const MAIN_PROJECTS = [
     title: 'School Management System',
     desc: 'A web-based school management system for handling student records, attendance, classes, and grading. Built to streamline administrative tasks and improve parent-teacher communication.',
     tech: ['HTML/CSS', 'JavaScript', 'Spring Boot', 'MySQL'],
-    image: '/images/school_management.png',
+    image: '/images/school_management.webp',
     contain: true,
     repo: 'https://github.com/VTN02/school_management_system',
   },
@@ -18,7 +18,7 @@ const MAIN_PROJECTS = [
     title: 'Campus Bike Rental Management System',
     desc: 'A comprehensive web-based platform for managing campus bike rentals. Features admin dashboard for inventory management, rental tracking, user management, and ride history.',
     tech: ['HTML/CSS', 'JavaScript', 'Spring Boot', 'MongoDB'],
-    image: '/images/bike_rental.png',
+    image: '/images/bike_rental.webp',
     contain: true,
     repo: 'https://github.com/VTN02/bikerentalsystem',
   },
@@ -88,6 +88,8 @@ function ProjectCard({ project }) {
           <img
             src={project.image}
             alt={project.title}
+            loading="lazy"
+            decoding="async"
             className="project-card__image"
             style={project.contain ? { objectFit: 'contain' } : undefined}
           />

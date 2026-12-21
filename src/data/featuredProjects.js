@@ -392,10 +392,10 @@ const ADDITIONAL_PROJECTS = [
     liveUrl: 'https://vcollab-beta.vercel.app/',
     layout: 'landscape',
     accent: '#3B82F6',
-    cover: '/images/vcollab_new.jpg',
+    cover: '/images/vcollab_new.webp',
     gallery: [
       {
-        src: '/images/vcollab_new.jpg',
+        src: '/images/vcollab_new.webp',
         alt: 'VCollab landing page displayed on a laptop showing navigation, hero message and assistant button',
         caption: 'VCollab desktop showcase view',
         width: 1024,
@@ -403,7 +403,7 @@ const ADDITIONAL_PROJECTS = [
         captureType: 'viewport',
       },
       {
-        src: '/images/vcollab.png',
+        src: '/images/vcollab.webp',
         alt: 'VCollab direct homepage view featuring hero banner, navigation and community work section',
         caption: 'VCollab homepage and community projects preview',
         width: 1200,
