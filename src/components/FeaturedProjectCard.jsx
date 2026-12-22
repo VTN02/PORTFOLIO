@@ -1,6 +1,12 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { FaArrowRight, FaArrowUpRightFromSquare, FaImages, FaLock } from 'react-icons/fa6';
+import {
+  FaArrowRight,
+  FaArrowUpRightFromSquare,
+  FaChevronDown,
+  FaImages,
+  FaLock,
+} from 'react-icons/fa6';
 import { navigate } from '../utils/router';
 import './FeaturedProjectCard.css';
 
@@ -38,6 +44,8 @@ export default function FeaturedProjectCard({ project, priority = false, index =
   const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(priority);
   const [isHovered, setIsHovered] = useState(false);
+  const [descOpen, setDescOpen] = useState(false);
+  const descPanelId = `fp-desc-${project.slug}`;
 
   // Order slides starting with the configured cover image
   const slides = useMemo(() => {
@@ -177,7 +185,61 @@ export default function FeaturedProjectCard({ project, priority = false, index =
           </a>
         </h3>
         <p className="fp-card__subtitle">{project.subtitle}</p>
-        <p className="fp-card__desc">{project.summary}</p>
+
+        {/* Animated Project Description Dropdown */}
+        <div className="fp-card__accordion">
+          <button
+            type="button"
+            className={`fp-card__desc-toggle ${descOpen ? 'fp-card__desc-toggle--open' : ''}`}
+            onClick={() => setDescOpen((prev) => !prev)}
+            aria-expanded={descOpen}
+            aria-controls={descPanelId}
+          >
+            <span>{descOpen ? 'Hide description' : 'Project description'}</span>
+            <motion.span
+              className="fp-card__chevron"
+              animate={{ rotate: descOpen ? 180 : 0 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+              }
+              aria-hidden="true"
+            >
+              <FaChevronDown size={12} />
+            </motion.span>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {descOpen && (
+              <motion.div
+                id={descPanelId}
+                className="fp-card__desc-panel"
+                initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        height: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+                        opacity: { duration: 0.22, ease: 'easeOut' },
+                      }
+                }
+              >
+                <motion.p
+                  className="fp-card__desc"
+                  initial={prefersReducedMotion ? false : { y: -6 }}
+                  animate={{ y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { y: -6 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {project.summary}
+                </motion.p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <div className="fp-card__tech" aria-label="Observed technologies">
           {project.technology.map((tag) => (

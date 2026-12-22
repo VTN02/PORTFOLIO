@@ -4,6 +4,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   margin-bottom: 5.5rem;
+  align-items: start;
 }
 
 .fp-card {
@@ -232,15 +233,64 @@
   margin-top: -0.35rem;
 }
 
+/* ── Animated Description Dropdown ── */
+.fp-card__accordion {
+  margin-top: 0.15rem;
+}
+
+.fp-card__desc-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fp-card__desc-toggle:hover,
+.fp-card__desc-toggle--open {
+  background: color-mix(in srgb, var(--fp-accent, var(--accent)) 12%, rgba(255, 255, 255, 0.04));
+  border-color: color-mix(in srgb, var(--fp-accent, var(--accent)) 45%, rgba(255, 255, 255, 0.14));
+}
+
+.fp-card__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.fp-card__desc-toggle--open .fp-card__chevron,
+.fp-card__desc-toggle:hover .fp-card__chevron {
+  color: var(--text-primary);
+}
+
+.fp-card__desc-panel {
+  overflow: hidden;
+}
+
 .fp-card__desc {
-  font-size: 0.9rem;
+  margin-top: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(7, 7, 26, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 2.5px solid var(--fp-accent, var(--accent));
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.68;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
 }
 
 .fp-card__tech {
@@ -258,6 +308,7 @@
 .fp-card__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 0.9rem;
 }
@@ -274,8 +325,176 @@
   }
 
   .fp-card__image,
-  .fp-card__media-glow {
+  .fp-card__media-glow,
+  .fp-card__desc-toggle,
+  .fp-card__chevron {
     transition: none !important;
+  }
+}
+
+/* ── Laptop / Desktop compact card height ── */
+@media (min-width: 961px) {
+  .featured-projects__grid {
+    gap: 1.5rem;
+  }
+
+  .fp-card__media {
+    aspect-ratio: auto;
+    height: 230px;
+    padding: 0.7rem;
+  }
+
+  .fp-card__count {
+    top: 0.65rem;
+    right: 0.65rem;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.67rem;
+  }
+
+  .fp-card__body {
+    padding: 1.05rem 1.15rem 1.15rem;
+    gap: 0.48rem;
+  }
+
+  .fp-card__category {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.66rem;
+  }
+
+  .fp-card__badge-private {
+    padding: 0.18rem 0.58rem;
+    font-size: 0.64rem;
+  }
+
+  .fp-card__title {
+    font-size: 1.14rem;
+    line-height: 1.22;
+  }
+
+  .fp-card__subtitle {
+    font-size: 0.83rem;
+    margin-top: -0.2rem;
+  }
+
+  .fp-card__accordion {
+    margin-top: 0.1rem;
+  }
+
+  .fp-card__desc-toggle {
+    padding: 0.46rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+
+  .fp-card__desc {
+    margin-top: 0.45rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .fp-card__tech {
+    gap: 0.28rem;
+    margin-top: 0.1rem;
+  }
+
+  .fp-card__tech-badge {
+    font-size: 0.64rem;
+    padding: 0.16rem 0.44rem;
+  }
+
+  .fp-card__actions {
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .fp-card__btn {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.81rem;
+  }
+}
+
+/* ── Laptop / Desktop compact card height ── */
+@media (min-width: 961px) {
+  .featured-projects__grid {
+    gap: 1.5rem;
+  }
+
+  .fp-card__media {
+    aspect-ratio: auto;
+    height: 230px;
+    padding: 0.7rem;
+  }
+
+  .fp-card__count {
+    top: 0.65rem;
+    right: 0.65rem;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.67rem;
+  }
+
+  .fp-card__body {
+    padding: 1.05rem 1.15rem 1.15rem;
+    gap: 0.48rem;
+  }
+
+  .fp-card__category {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.66rem;
+  }
+
+  .fp-card__badge-private {
+    padding: 0.18rem 0.58rem;
+    font-size: 0.64rem;
+  }
+
+  .fp-card__title {
+    font-size: 1.14rem;
+    line-height: 1.22;
+  }
+
+  .fp-card__subtitle {
+    font-size: 0.83rem;
+    margin-top: -0.2rem;
+  }
+
+  .fp-card__accordion {
+    margin-top: 0.1rem;
+  }
+
+  .fp-card__desc-toggle {
+    padding: 0.46rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+
+  .fp-card__desc {
+    margin-top: 0.45rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .fp-card__tech {
+    gap: 0.28rem;
+    margin-top: 0.1rem;
+  }
+
+  .fp-card__tech-badge {
+    font-size: 0.64rem;
+    padding: 0.16rem 0.44rem;
+  }
+
+  .fp-card__actions {
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .fp-card__btn {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.81rem;
   }
 }
 
