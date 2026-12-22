@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
       "source": "/projects/:slug*",
       "destination": "/index.html"
     }
@@ -26,6 +30,15 @@
     },
     {
       "source": "/hero-portrait.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/profile-avatar.webp",
       "headers": [
         {
           "key": "Cache-Control",

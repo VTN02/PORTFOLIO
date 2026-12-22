@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useRoute, navigateToHomeSection } from '../utils/router';
+import { useRoute, navigate, navigateToHomeSection } from '../utils/router';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -14,15 +14,16 @@ const NAV_LINKS = [
 export default function Navbar() {
   const route = useRoute();
   const isProjectPage = route.page === 'project';
+  const isProfilePage = route.page === 'profile';
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActive] = useState('home');
-  const currentActive = isProjectPage ? 'projects' : activeSection;
+  const currentActive = isProfilePage ? 'profile' : isProjectPage ? 'projects' : activeSection;
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      if (isProjectPage) return;
+      if (isProjectPage || isProfilePage) return;
       const sections = ['home', 'about', 'projects', 'cv', 'contact'];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
@@ -35,13 +36,24 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [isProjectPage]);
+  }, [isProjectPage, isProfilePage]);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
     const id = href.replace('#', '');
     navigateToHomeSection(id);
+  };
+
+  const handleProfileClick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setMenuOpen(false);
+    if (isProfilePage) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    navigate('/profile');
   };
 
   return (
@@ -84,22 +96,35 @@ export default function Navbar() {
             })}
           </ul>
 
-          <a
-            href="#contact"
-            className="navbar__cta btn btn-primary"
-            onClick={e => handleNavClick(e, '#contact')}
-          >
-            Hire Me
-          </a>
+          <div className="navbar__end-actions">
+            <motion.a
+              href="/profile"
+              onClick={handleProfileClick}
+              className={`navbar__profile-btn ${isProfilePage ? 'navbar__profile-btn--active' : ''}`}
+              aria-label="Open profile summary page"
+              aria-current={isProfilePage ? 'page' : undefined}
+              title="Profile Summary"
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.94 }}
+            >
+              <img
+                src="/profile-avatar.webp"
+                alt="Vithusan Vijayakumar"
+                width="36"
+                height="36"
+                className="navbar__profile-img"
+              />
+            </motion.a>
 
-          <button
-            className={`navbar__burger ${menuOpen ? 'navbar__burger--open' : ''}`}
-            onClick={() => setMenuOpen(v => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            <span /><span /><span />
-          </button>
+            <button
+              className={`navbar__burger ${menuOpen ? 'navbar__burger--open' : ''}`}
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+            >
+              <span /><span /><span />
+            </button>
+          </div>
         </div>
       </motion.nav>
 
@@ -152,6 +177,25 @@ export default function Navbar() {
                   );
                 })}
               </ul>
+              <div className="drawer__links-profile-wrap">
+                <a
+                  href="/profile"
+                  onClick={handleProfileClick}
+                  className={`drawer__profile-card ${isProfilePage ? 'drawer__profile-card--active' : ''}`}
+                >
+                  <img
+                    src="/profile-avatar.webp"
+                    alt="Vithusan Vijayakumar"
+                    width="42"
+                    height="42"
+                    className="drawer__profile-img"
+                  />
+                  <div className="drawer__profile-text">
+                    <strong>Vithusan V</strong>
+                    <span>View Profile Summary</span>
+                  </div>
+                </a>
+              </div>
               <a
                 href="#contact"
                 className="btn btn-primary drawer__cta"

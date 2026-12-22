@@ -517,6 +517,92 @@ const PERSONAL_PORTFOLIO_PROJECT = {
   cardCoverAlt: 'Personal Portfolio Website hero screen showing Vithusan Vijayakumar',
 };
 
+const AXISX_STUDIO_PROJECT = {
+  slug: 'axisxstudio',
+  title: 'AxisX Studio',
+  displayTitle: 'AxisX Studio',
+  subtitle: 'Web Development & Digital Engineering Studio Website',
+  category: 'Web Development Agency Website',
+  summary:
+    'AxisX Studio is a modern web development agency website showcasing full-stack engineering services, UI/UX design, portfolio case studies, client FAQ, and project inquiry workflows.',
+  overview:
+    'Built with a sleek dark aesthetic and smooth scroll-driven transitions, AxisX Studio presents its engineering services (Full-Stack Development, UI/UX Engineering, API & Backend Systems, Performance Optimization, Admin Tools & Dashboards, and Technical SEO), studio philosophy, featured case studies, process FAQ, and direct contact/WhatsApp inquiry channels for startups and businesses.',
+  features: [
+    'Dark modern agency landing page with subtle grid backdrop and gradient accents',
+    'Engineering solutions showcase (Full-Stack, UI/UX, APIs, Performance, Admin Tools, Technical SEO)',
+    'About section highlighting studio mission and core values',
+    'Featured portfolio & case studies showcase with live site links',
+    'Expandable FAQ accordion covering frameworks, timelines, hosting, e-commerce and SEO',
+    'Client feedback submission flow and contact inquiry form',
+    'Floating WhatsApp quick-contact integration and direct phone/email channels',
+  ],
+  technology: ['Next.js', 'React', 'Tailwind CSS', 'Technical SEO'],
+  technologyNote:
+    'Detected from the live website (Next.js App Router assets and CSS styling). Confirm backend/CMS/hosting details from the project repository before adding additional badges.',
+  statusNote:
+    'Screenshots are genuine desktop viewport captures (1360 × 932) of the live axisxstudio.com website. The public testimonials section was empty at capture time and excluded from the gallery.',
+  liveUrl: 'https://axisxstudio.com/',
+  layout: 'landscape',
+  accent: '#3B82F6',
+  cover: '/projects/axisxstudio/01-home.webp',
+  gallery: [
+    {
+      src: '/projects/axisxstudio/01-home.webp',
+      alt: 'AxisX Studio homepage hero featuring Engineering Digital Excellence for Modern Brands and call-to-action buttons',
+      caption: 'Homepage hero with navigation, gradient headline and primary actions',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/axisxstudio/02-services.webp',
+      alt: 'Engineering Solutions service grid covering Full-Stack Development, UI/UX, APIs, Performance, Admin Tools and Technical SEO',
+      caption: 'Engineering solutions and service cards grid',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/axisxstudio/03-about.webp',
+      alt: 'About AxisX Studio section presenting studio mission, overview cards and core engineering principles',
+      caption: 'About AxisX Studio mission and core engineering values',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/axisxstudio/04-projects.webp',
+      alt: 'Featured portfolio and case studies section displaying the Ruby Science Academy project card',
+      caption: 'Featured portfolio & case studies showcase',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/axisxstudio/05-faq.webp',
+      alt: 'Frequently asked questions accordion covering frameworks, timelines, hosting, e-commerce and SEO',
+      caption: 'Process FAQ accordion covering stack, timelines and SEO',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/axisxstudio/06-contact.webp',
+      alt: 'Contact section with studio email, phone, HQ location, WhatsApp link and project inquiry form',
+      caption: 'Contact channels and project inquiry form',
+      width: 1360,
+      height: 932,
+      captureType: 'viewport',
+    },
+  ],
+  role: 'Project developer — confirm exact contribution before publishing',
+  status: 'Project showcase',
+  metaTitle: 'AxisX Studio — Web Development Agency Website | Vithusan Vijayakumar',
+  metaDescription:
+    'Explore AxisX Studio (axisxstudio.com), a modern Next.js and Tailwind CSS web development agency site showcasing engineering services, case studies, FAQ and project inquiries.',
+  cardCoverAlt: 'AxisX Studio homepage hero screen',
+};
+
 const PROJECT_ORDER = [
   'myday-mobile',
   'pickone',
@@ -524,6 +610,7 @@ const PROJECT_ORDER = [
   'haveitall',
   'tuition-management-system',
   'myday-admin',
+  'axisxstudio',
   'personal-portfolio',
   'vcollab',
 ];
@@ -549,6 +636,7 @@ const allFeaturedProjects = [
     });
   }),
   enrichProject(PICKONE_ADMIN_PROJECT),
+  enrichProject(AXISX_STUDIO_PROJECT),
   enrichProject(PERSONAL_PORTFOLIO_PROJECT),
   ...ADDITIONAL_PROJECTS.map(enrichProject),
 ];

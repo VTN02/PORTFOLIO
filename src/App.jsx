@@ -16,12 +16,14 @@ import { getFeaturedProjectBySlug } from './data/featuredProjects';
 import { useRoute, parseRoute, resetPageMeta } from './utils/router';
 
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
+const ProfilePage = lazy(() => import('./components/ProfilePage'));
 
 
 
 export default function App() {
   const route = useRoute();
   const isProjectPage = route.page === 'project';
+  const isProfilePage = route.page === 'profile';
   const [loading, setLoading] = useState(() => {
     if (typeof window === 'undefined') return true;
     return parseRoute(window.location.pathname).page === 'home';
@@ -84,6 +86,10 @@ export default function App() {
             {isProjectPage ? (
               <Suspense fallback={null}>
                 <ProjectDetail key={`project-${route.slug}`} project={activeProject} />
+              </Suspense>
+            ) : isProfilePage ? (
+              <Suspense fallback={null}>
+                <ProfilePage key="profile-page" />
               </Suspense>
             ) : (
               <div key="home-page">

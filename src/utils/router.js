@@ -19,6 +19,9 @@ export function normalizePathname(pathname) {
 
 export function parseRoute(pathname) {
   const normalized = normalizePathname(pathname);
+  if (normalized === '/profile') {
+    return { page: 'profile', slug: null };
+  }
   const projectMatch = normalized.match(/^\/projects\/([^/]+)$/);
   if (projectMatch) {
     return { page: 'project', slug: decodeURIComponent(projectMatch[1]) };
