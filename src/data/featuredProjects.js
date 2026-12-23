@@ -44,7 +44,7 @@ const PROJECT_OVERRIDES = {
     summary:
       'A centralised administration dashboard designed to manage the MyDay application, monitor usage analytics, manage application releases and track platform performance.',
     overview:
-      'The MyDay Admin Console centralizes telemetry views, APK release management, website reach tracking, feature adoption analytics, reminder tune management, user account navigation and live backend health probes in a desktop-oriented web console. Access to the admin console URL is intentionally kept private until authorization and publishing permission are verified.',
+      'The MyDay Admin Console centralizes telemetry views, APK release management, website reach tracking, feature adoption analytics, reminder tune management, user account navigation and live backend health probes in a desktop-oriented web console. A live demo instance with dummy data is linked for preview.',
     features: [
       'Administrative dashboard',
       'Application usage analytics',
@@ -62,8 +62,7 @@ const PROJECT_OVERRIDES = {
     role:
       'Developer: built the administration dashboard to track APK downloads, app usage and user retention with interactive charts, implemented Supabase authentication with role-based admin access and audit logging, and integrated GitHub Releases to sync Android release metadata and track downloads by version.',
     statusNote:
-      'The live admin dashboard link is intentionally hidden pending access control and permission verification. Captured screenshots reflect actual states at capture time, including an empty account directory and observed diagnostic probe statuses.',
-    isPrivateUrl: true,
+      'Live preview links to the demo admin dashboard (dummy data). Captured screenshots reflect actual states at capture time, including an empty account directory and observed diagnostic probe statuses.',
     metaTitle: 'MyDay Admin Dashboard — Analytics Console | Vithusan Vijayakumar',
     metaDescription:
       'A centralized administration console for MyDay featuring usage analytics, website reach, APK release management, engagement monitoring and system health diagnostics.',
@@ -603,6 +602,145 @@ const AXISX_STUDIO_PROJECT = {
   cardCoverAlt: 'AxisX Studio homepage hero screen',
 };
 
+const LEGALEASE_PROJECT = {
+  slug: 'legalease',
+  title: 'LegalEase',
+  displayTitle: 'LegalEase Admin Console',
+  subtitle: 'AI-Based Legal Service Management System',
+  category: 'AI Platform & Admin Console',
+  summary:
+    'An AI-based legal service management system powered by multi-agent workflows—including Document, Schedule/Booking, and Lawyer Recommendation agents—paired with a separate client mobile app.',
+  overview:
+    'LegalEase streamlines law-firm operations through an executive admin console built with React, C# .NET (ASP.NET Core 9), LangChain/LangGraph agentic AI workflows with RAG, and cloud PostgreSQL on Neon. Staff manage documentation filings, AI-assisted lawyer matching, workforce and hiring intelligence, consultation bookings, clerk assignments, service templates, and client records. Clients interact through a separate companion mobile app project.',
+  features: [
+    'Multi-agent AI architecture (Document Agent, Schedule / Booking Agent, and Lawyer Recommendation Agent)',
+    'RAG-powered legal requirement interpretation and LangChain / LangGraph workflows',
+    'Documentation requests hub with uploaded proof counts, missing-document tracking and clerk assignments',
+    'AI Lawyer Matching workflow matching client legal requirements with eligible lawyers and available slots',
+    'Workforce & Hiring Intelligence analyzing demand vs. lawyer capacity with AI hiring content generation',
+    'Booking & Appointment Management with status filters, rescheduling and audit controls',
+    'Lawyer & Legal Service Management across lawyers, practice areas and legal services',
+    'Documentation Services template manager defining required client proof checklists',
+    'Service Requests tracking queue with priority and status workflows',
+    'Clerk Management and Client Management registries with workload visibility',
+    'Authenticated staff portal alongside a public website and a separate client mobile app project',
+  ],
+  technology: ['React', 'C# .NET', 'LangChain', 'LangGraph', 'RAG', 'PostgreSQL (Neon)'],
+  technologyNote:
+    'Stack provided by project author (React, C# .NET, LangChain, RAG, Neon cloud PostgreSQL); ASP.NET Core 9 and LangGraph Agentic AI are also shown in the live admin console footer.',
+  statusNote:
+    'Live Website links to the public LegalEase site; staff/admin access remains authenticated and credentials are not stored or published. LegalEase includes a separate client mobile application project. Screenshots are genuine 1440 × 900 captures of the live admin portal and contain test/sample records at capture time.',
+  liveUrl: 'https://legalease-nu.vercel.app/',
+  layout: 'landscape',
+  accent: '#F59E0B',
+  cover: '/projects/legalease/01-documentation-requests.webp',
+  gallery: [
+    {
+      src: '/projects/legalease/01-documentation-requests.webp',
+      alt: 'LegalEase Documentation Requests operations hub showing live KPI cards, status filters and client filing table',
+      caption: 'Documentation Requests operations hub with live KPIs, filters and clerk assignments',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/02-ai-lawyer-matching.webp',
+      alt: 'AI Lawyer Matching console showing selected client and legal requirement analysis input',
+      caption: 'AI Lawyer Matching workflow for legal requirement interpretation and recommendations',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/03-workforce-intelligence.webp',
+      alt: 'Workforce and Hiring Intelligence screen comparing 30-day demand against capacity with AI hiring content generation',
+      caption: 'Workforce & Hiring Intelligence analyzing demand, capacity and AI hiring needs',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/04-appointments.webp',
+      alt: 'Booking and Appointment Management view displaying confirmed and requested client consultations with reschedule and audit actions',
+      caption: 'Booking & Appointment Management with schedule filters, rescheduling and audit logs',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/05-lawyers.webp',
+      alt: 'Lawyer and Legal Service Management directory listing active lawyers, practice areas, license numbers and available slots',
+      caption: 'Lawyer & Legal Service Management directory and slot coverage',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/06-practice-areas.webp',
+      alt: 'Practice Areas management list categorizing Corporate, Criminal and Family law for AI recommendations',
+      caption: 'Practice Areas used to classify lawyers, services and AI recommendations',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/07-legal-services.webp',
+      alt: 'Legal Services catalog mapping services to practice areas and eligible lawyer counts',
+      caption: 'Legal Services catalog with practice area filters and eligible lawyer counts',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/08-documentation-services.webp',
+      alt: 'Documentation Services Template Management cards showing required proof checklists for legal filings',
+      caption: 'Documentation Services template manager defining required proof checklists',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/09-service-requests.webp',
+      alt: 'Service Requests queue with submitted, in-progress and awaiting-review counters and status actions',
+      caption: 'Service Requests tracking queue with priority and status controls',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/10-clerks.webp',
+      alt: 'Clerk Management view showing active clerks, departments, task workloads and ASP.NET Core 9 / LangGraph Agentic AI footer',
+      caption: 'Clerk Management with department assignments and active workload counts',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/11-clients.webp',
+      alt: 'Client Management registry showing registered customers, account roles and filing counts',
+      caption: 'Client Management registry and filing activity overview',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+    {
+      src: '/projects/legalease/12-staff-login.webp',
+      alt: 'LegalEase staff sign-in portal with dark navy branding and authorised access notice',
+      caption: 'Staff authentication portal for authorised legal personnel',
+      width: 1440,
+      height: 900,
+      captureType: 'viewport',
+    },
+  ],
+  role:
+    'Project developer — confirm exact contribution across backend, multi-agent AI, admin console and companion client mobile app before publishing.',
+  status: 'Project showcase',
+  metaTitle: 'LegalEase — AI Legal Service Management | Vithusan Vijayakumar',
+  metaDescription:
+    'Explore LegalEase, an AI-based legal service management system built with React, C# .NET, LangChain/LangGraph, RAG and Neon PostgreSQL featuring multi-agent workflows.',
+  cardCoverAlt: 'LegalEase Admin Console Documentation Requests operations hub',
+};
+
 const PROJECT_ORDER = [
   'myday-mobile',
   'pickone',
@@ -610,6 +748,7 @@ const PROJECT_ORDER = [
   'haveitall',
   'tuition-management-system',
   'myday-admin',
+  'legalease',
   'axisxstudio',
   'personal-portfolio',
   'vcollab',
@@ -636,6 +775,7 @@ const allFeaturedProjects = [
     });
   }),
   enrichProject(PICKONE_ADMIN_PROJECT),
+  enrichProject(LEGALEASE_PROJECT),
   enrichProject(AXISX_STUDIO_PROJECT),
   enrichProject(PERSONAL_PORTFOLIO_PROJECT),
   ...ADDITIONAL_PROJECTS.map(enrichProject),

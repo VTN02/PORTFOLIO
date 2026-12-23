@@ -145,8 +145,8 @@
       "Supabase Auth (referenced in interface)",
       "GitHub Releases"
     ],
-    "techNote": "The admin URL is for reference only. Do not expose it as a public portfolio CTA unless access control and publishing permission are confirmed. Do not claim metrics as project outcomes.",
-    "liveUrl": null,
+    "techNote": "Demo admin dashboard link enabled at owner's request (dummy data). Do not claim metrics as production outcomes.",
+    "liveUrl": "https://my-day-hazel.vercel.app/dashboard",
     "layout": "landscape",
     "accent": "#2563EB",
     "gallery": [
