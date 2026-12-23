@@ -198,7 +198,7 @@ export default function CV() {
         >
           <motion.a
             href="/cv.pdf"
-            download="Vithusan_Vijayakumar_CV_FullStack.pdf"
+            download="Vithusan_Vijayakumar_CV.pdf"
             className="btn btn-primary"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}

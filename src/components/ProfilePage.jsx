@@ -244,7 +244,7 @@ export default function ProfilePage() {
             <div className="profile-actions">
               <a
                 href="/cv.pdf"
-                download="Vithusan_Vijayakumar_CV_FullStack.pdf"
+                download="Vithusan_Vijayakumar_CV.pdf"
                 className="btn btn-primary profile-action-btn"
               >
                 <FaDownload size={13} aria-hidden="true" />
