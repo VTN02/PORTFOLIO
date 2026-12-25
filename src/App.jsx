@@ -14,9 +14,11 @@ import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import { getFeaturedProjectBySlug } from './data/featuredProjects';
 import { useRoute, parseRoute, resetPageMeta } from './utils/router';
+import { trackWebsiteView } from './utils/viewTracker';
 
 const ProjectDetail = lazy(() => import('./components/ProjectDetail'));
 const ProfilePage = lazy(() => import('./components/ProfilePage'));
+const PrivateAccessModal = lazy(() => import('./components/PrivateAccessModal'));
 
 
 
@@ -24,10 +26,15 @@ export default function App() {
   const route = useRoute();
   const isProjectPage = route.page === 'project';
   const isProfilePage = route.page === 'profile';
+  const [privateOpen, setPrivateOpen] = useState(false);
   const [loading, setLoading] = useState(() => {
     if (typeof window === 'undefined') return true;
     return parseRoute(window.location.pathname).page === 'home';
   });
+
+  useEffect(() => {
+    trackWebsiteView();
+  }, []);
 
   useEffect(() => {
     if (!loading) return;
@@ -79,7 +86,7 @@ export default function App() {
           <ParticleBackground />
 
           {/* Navigation */}
-          <Navbar />
+          <Navbar onOpenPrivateAccess={() => setPrivateOpen(true)} />
 
           {/* Main content */}
           <main>
@@ -104,6 +111,9 @@ export default function App() {
 
           <Footer />
           <WhatsAppFloat />
+          <Suspense fallback={null}>
+            <PrivateAccessModal open={privateOpen} onClose={() => setPrivateOpen(false)} />
+          </Suspense>
           {/* Chatbot temporarily hidden — re-enable ./components/Chatbot when ready */}
           <Analytics />
         </>

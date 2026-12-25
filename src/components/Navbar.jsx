@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRoute, navigate, navigateToHomeSection } from '../utils/router';
 import './Navbar.css';
+
+const LONG_PRESS_MS = 650;
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -11,7 +13,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenPrivateAccess }) {
   const route = useRoute();
   const isProjectPage = route.page === 'project';
   const isProfilePage = route.page === 'profile';
@@ -19,6 +21,34 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActive] = useState('home');
   const currentActive = isProfilePage ? 'profile' : isProjectPage ? 'projects' : activeSection;
+  const pressTimerRef = useRef(null);
+  const longPressedRef = useRef(false);
+
+  const clearLongPress = () => {
+    if (pressTimerRef.current) {
+      clearTimeout(pressTimerRef.current);
+      pressTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => () => clearLongPress(), []);
+
+  const handleProfilePointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    longPressedRef.current = false;
+    clearLongPress();
+    pressTimerRef.current = setTimeout(() => {
+      longPressedRef.current = true;
+      setMenuOpen(false);
+      onOpenPrivateAccess?.();
+    }, LONG_PRESS_MS);
+  };
+
+  const handleProfileContextMenu = (e) => {
+    if (longPressedRef.current) {
+      e.preventDefault();
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -46,6 +76,11 @@ export default function Navbar() {
   };
 
   const handleProfileClick = (e) => {
+    if (longPressedRef.current) {
+      e.preventDefault();
+      longPressedRef.current = false;
+      return;
+    }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     setMenuOpen(false);
@@ -100,6 +135,11 @@ export default function Navbar() {
             <motion.a
               href="/profile"
               onClick={handleProfileClick}
+              onPointerDown={handleProfilePointerDown}
+              onPointerUp={clearLongPress}
+              onPointerLeave={clearLongPress}
+              onPointerCancel={clearLongPress}
+              onContextMenu={handleProfileContextMenu}
               className={`navbar__profile-btn ${isProfilePage ? 'navbar__profile-btn--active' : ''}`}
               aria-label="Open profile summary page"
               aria-current={isProfilePage ? 'page' : undefined}
@@ -181,6 +221,11 @@ export default function Navbar() {
                 <a
                   href="/profile"
                   onClick={handleProfileClick}
+                  onPointerDown={handleProfilePointerDown}
+                  onPointerUp={clearLongPress}
+                  onPointerLeave={clearLongPress}
+                  onPointerCancel={clearLongPress}
+                  onContextMenu={handleProfileContextMenu}
                   className={`drawer__profile-card ${isProfilePage ? 'drawer__profile-card--active' : ''}`}
                 >
                   <img

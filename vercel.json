@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/private-cv.js": {
+      "includeFiles": "private/cvs/*.pdf"
+    }
+  },
   "rewrites": [
     {
       "source": "/profile",
